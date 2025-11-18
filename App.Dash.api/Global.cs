@@ -1,0 +1,12 @@
+﻿global using App.Api;
+global using App.Api.Extensions.ServiceCollectionExtensions;
+global using App.Application;
+global using App.Application.Interfaces.Repositories;
+global using App.Application.Interfaces.Repositories.Customers;
+global using App.Application.Interfaces.Repositories.Orders;
+global using App.Application.Interfaces.Repositories.Products;
+global using App.Common.Response;
+global using App.Infrastructure;
+global using App.Infrastructure.Implementation.Repositories;
+global using App.Infrastructure.Implementation.Repositories.ECommerce;
+global using Microsoft.Extensions.Options;

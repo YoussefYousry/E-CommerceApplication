@@ -1,0 +1,46 @@
+@baseUrl = https://localhost:5001/api
+@json = application/json
+
+### Create customer
+POST {{baseUrl}}/customers
+Content-Type: {{json}}
+language: en
+
+{
+  "name": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "phone": "+1-555-111-2222"
+}
+
+### List customers
+GET {{baseUrl}}/customers
+language: en
+
+### Create order
+POST {{baseUrl}}/orders
+Content-Type: {{json}}
+language: en
+
+{
+  "customerId": "REPLACE_WITH_CUSTOMER_ID",
+  "products": [
+    {
+      "productId": "REPLACE_WITH_PRODUCT_ID",
+      "quantity": 2
+    }
+  ]
+}
+
+### Get order details
+GET {{baseUrl}}/orders/REPLACE_WITH_ORDER_ID
+language: en
+
+### Mark order as delivered
+POST {{baseUrl}}/orders/update-status/REPLACE_WITH_ORDER_ID
+Content-Type: {{json}}
+language: en
+
+{
+  "status": "Delivered"
+}
+
