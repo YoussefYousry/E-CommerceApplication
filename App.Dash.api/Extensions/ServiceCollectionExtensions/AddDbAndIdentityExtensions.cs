@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-
+﻿
 namespace App.Api.Extensions.ServiceCollectionExtensions;
 
 public static class AddDbExtensions

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+﻿using System.Text.Json.Serialization;
 
 namespace App.Common.Dtos.Base
 {
@@ -12,7 +6,7 @@ namespace App.Common.Dtos.Base
     {
         [JsonIgnore]
 
-        public Guid Id { get; set; }=new Guid();
+        public int Id { get; set; }=new int();
         [JsonIgnore]
         public string? CreatedBy { get; set; }
         [JsonIgnore]

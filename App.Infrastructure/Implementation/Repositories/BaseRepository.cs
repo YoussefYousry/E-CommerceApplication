@@ -123,7 +123,7 @@ namespace App.Infrastructure.Implementation.Repositories
         }
 
 
-        public T? GetById(Guid id, string[] includes = null)
+        public T? GetById(int id, string[] includes = null)
         {
             IQueryable<T> query = _context.Set<T>();
             if (includes != null)
@@ -133,7 +133,7 @@ namespace App.Infrastructure.Implementation.Repositories
             return query.Where(o => o.Id == id).FirstOrDefault();
         }
 
-        public async Task<T> GetByIdAsync(Guid id, string[] includes = null, CancellationToken cancellationToken = default)
+        public async Task<T> GetByIdAsync(int id, string[] includes = null, CancellationToken cancellationToken = default)
         {
             IQueryable<T> query = _context.Set<T>();
             if (includes != null)

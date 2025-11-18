@@ -1,7 +1,4 @@
-using App.Application.Dtos.Customers;
-using App.Application.Services.ECommerce.Customers;
-using App.Common.Response;
-using Microsoft.AspNetCore.Mvc;
+
 
 namespace App.Dash.Api.Controllers
 {
@@ -30,10 +27,10 @@ namespace App.Dash.Api.Controllers
         /// <summary>
         /// Retrieve a customer by identifier.
         /// </summary>
-        [HttpGet("{id:guid}")]
+        [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(ResponseModel), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ResponseModel), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetCustomerById(Guid id, CancellationToken cancellationToken)
+        public async Task<IActionResult> GetCustomerById(int id, CancellationToken cancellationToken)
         {
             var result = await _customerService.GetCustomerByIdAsync(id, cancellationToken);
             return StatusCode(result.StatusCode, result);

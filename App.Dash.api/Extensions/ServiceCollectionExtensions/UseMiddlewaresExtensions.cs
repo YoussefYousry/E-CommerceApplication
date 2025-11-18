@@ -1,6 +1,4 @@
-﻿using App.Common.Localization;
-
-namespace App.Api.Extensions.ServiceCollectionExtensions;
+﻿namespace App.Api.Extensions.ServiceCollectionExtensions;
 
 public static class UseMiddlewaresExtensions
 {

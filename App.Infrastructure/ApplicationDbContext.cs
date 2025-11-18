@@ -1,5 +1,4 @@
-﻿using App.Domain.Models.Developers;
-using App.Domain.Models.ECommerce;
+﻿using App.Domain.Models.ECommerce;
 using App.Infrastructure.Configurations.Global;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,7 +36,6 @@ namespace App.Infrastructure
             
         }
 
-        public DbSet<Developer> Developers => Set<Developer>();
         public DbSet<Product> Products => Set<Product>();
         public DbSet<Customer> Customers => Set<Customer>();
         public DbSet<Order> Orders => Set<Order>();

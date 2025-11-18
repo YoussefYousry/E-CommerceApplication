@@ -21,8 +21,8 @@ namespace App.Application.Services.BaseService
         Task<IEnumerable<T>> GetAllAsync(string[]? includes = null, bool withNoTracking = true,
                                                     Expression<Func<T, object>> orderBy = null, string orderByDirection = OrderBy.Descending,
                                                     CancellationToken cancellationToken = default);
-        T? GetById(Guid id, string[] includes = null);
-        Task<T> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+        T? GetById(int id, string[] includes = null);
+        Task<T> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
         T? Find(Expression<Func<T, bool>> criteria, string[] includes = null);
         Task<T> FindAsync(Expression<Func<T, bool>> criteria, string[] includes = null, CancellationToken cancellationToken = default);

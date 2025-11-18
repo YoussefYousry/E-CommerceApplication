@@ -1,12 +1,13 @@
+using App.Application.Dtos.Orders;
+using App.Common.Response;
+using App.Domain.Consts;
+using App.Domain.Models.ECommerce;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Localization;
 using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using App.Application.Dtos.Orders;
-using App.Common.Response;
-using App.Domain.Consts;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 
 namespace App.Application.Services.ECommerce.Orders
 {
@@ -42,7 +43,7 @@ namespace App.Application.Services.ECommerce.Orders
             }
 
             var productDictionary = products.ToDictionary(p => p.Id);
-            var order = new Domain.Models.ECommerce.Order
+            var order = new Order
             {
                 CustomerId = request.CustomerId,
                 OrderDate = DateTime.UtcNow,
@@ -53,7 +54,7 @@ namespace App.Application.Services.ECommerce.Orders
             foreach (var product in request.Products)
             {
                 var productEntity = productDictionary[product.ProductId];
-                order.OrderProducts.Add(new Domain.Models.ECommerce.OrderProduct
+                order.OrderProducts.Add(new OrderProduct
                 {
                     ProductId = productEntity.Id,
                     Quantity = product.Quantity,
@@ -72,7 +73,7 @@ namespace App.Application.Services.ECommerce.Orders
             return _responseModel.Response(StatusCodes.Status201Created, false, _localizer["OrderCreated"], responseData);
         }
 
-        public async Task<ResponseModel> GetOrderByIdAsync(Guid id, CancellationToken cancellationToken)
+        public async Task<ResponseModel> GetOrderByIdAsync(int id, CancellationToken cancellationToken)
         {
             var order = await _unitOfWork.Orders.GetOrderWithDetailsAsync(id, cancellationToken);
             if (order == null)
@@ -84,7 +85,7 @@ namespace App.Application.Services.ECommerce.Orders
             return _responseModel.Response(StatusCodes.Status200OK, false, _localizer["OrderFetched"], data);
         }
 
-        public async Task<ResponseModel> UpdateOrderStatusAsync(Guid id, UpdateOrderStatusRequest request, CancellationToken cancellationToken)
+        public async Task<ResponseModel> UpdateOrderStatusAsync(int id, UpdateOrderStatusRequest request, CancellationToken cancellationToken)
         {
             var order = await _unitOfWork.Orders.GetOrderWithDetailsAsync(id, cancellationToken);
             if (order == null)
@@ -123,7 +124,7 @@ namespace App.Application.Services.ECommerce.Orders
             return _responseModel.Response(StatusCodes.Status200OK, false, _localizer["OrderStatusUpdated"], null);
         }
 
-        private static OrderDetailsResponse MapOrder(Domain.Models.ECommerce.Order order, string customerName) => new()
+        private static OrderDetailsResponse MapOrder(Order order, string customerName) => new()
         {
             Id = order.Id,
             CustomerName = customerName,

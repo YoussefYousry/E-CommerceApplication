@@ -13,7 +13,7 @@ namespace App.Infrastructure.Implementation.Repositories.ECommerce
         {
         }
 
-        public async Task<Order?> GetOrderWithDetailsAsync(Guid orderId, CancellationToken cancellationToken = default)
+        public async Task<Order?> GetOrderWithDetailsAsync(int orderId, CancellationToken cancellationToken = default)
         {
             return await _context.Orders
                 .AsTracking()

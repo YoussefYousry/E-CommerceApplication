@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using App.Application.Dtos.Customers;
 using App.Common.Response;
+using App.Domain.Models.ECommerce;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Localization;
 
@@ -32,7 +33,7 @@ namespace App.Application.Services.ECommerce.Customers
             return _responseModel.Response(StatusCodes.Status200OK, false, _localizer["CustomersFetched"], result);
         }
 
-        public async Task<ResponseModel> GetCustomerByIdAsync(Guid id, CancellationToken cancellationToken)
+        public async Task<ResponseModel> GetCustomerByIdAsync(int id, CancellationToken cancellationToken)
         {
             var customer = await _unitOfWork.Customers.GetByIdAsync(id, cancellationToken: cancellationToken);
             if (customer == null)
@@ -65,7 +66,7 @@ namespace App.Application.Services.ECommerce.Customers
             return _responseModel.Response(StatusCodes.Status201Created, false, _localizer["CustomerCreated"], data);
         }
 
-        private static CustomerResponse ToResponse(Domain.Models.ECommerce.Customer customer) => new()
+        private static CustomerResponse ToResponse(Customer customer) => new()
         {
             Id = customer.Id,
             Name = customer.Name,

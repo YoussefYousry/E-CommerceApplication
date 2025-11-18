@@ -1,8 +1,3 @@
-using System.Linq;
-using App.Application.Dtos.Orders;
-using FluentValidation;
-using Microsoft.Extensions.Localization;
-
 namespace App.Dash.Api.Validators
 {
     public class CreateOrderRequestValidator : AbstractValidator<CreateOrderRequest>

@@ -25,8 +25,8 @@ namespace App.Application.Interfaces.Repositories
                                                     Expression<Func<T, object>> orderBy = null, string orderByDirection = OrderBy.Descending,
                                                     CancellationToken cancellationToken = default);
         IQueryable<T> GetQueryable();
-        T? GetById(Guid id, string[] includes = null);
-        Task<T> GetByIdAsync(Guid id, string[] includes = null, CancellationToken cancellationToken = default);
+        T? GetById(int id, string[] includes = null);
+        Task<T> GetByIdAsync(int id, string[] includes = null, CancellationToken cancellationToken = default);
 
         T Find(Expression<Func<T, bool>> criteria, string[] includes = null);
         Task<T> FindAsync(Expression<Func<T, bool>> criteria, string[] includes = null, CancellationToken cancellationToken = default);

@@ -5,7 +5,7 @@ namespace App.Application.Dtos.Orders
 {
     public class CreateOrderRequest
     {
-        public Guid CustomerId { get; set; }
+        public int CustomerId { get; set; }
         public List<OrderProductRequest> Products { get; set; } = new();
     }
 }

@@ -1,5 +1,4 @@
-﻿using App.Api.ActionFilters;
-
+﻿
 namespace App.Api.Extensions.ServiceCollectionExtensions;
 
 public static class AddControllersExtensions

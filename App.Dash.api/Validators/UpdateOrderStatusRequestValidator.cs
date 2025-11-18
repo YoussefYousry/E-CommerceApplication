@@ -1,7 +1,4 @@
-using App.Application.Dtos.Orders;
 using App.Domain.Consts;
-using FluentValidation;
-using Microsoft.Extensions.Localization;
 
 namespace App.Dash.Api.Validators
 {

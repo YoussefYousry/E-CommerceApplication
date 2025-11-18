@@ -1,6 +1,4 @@
-﻿using System.Reflection;
-using Microsoft.OpenApi.Models;
-
+﻿
 namespace App.Api.Extensions.ServiceCollectionExtensions;
 
 public static class AddSwaggerExtensions

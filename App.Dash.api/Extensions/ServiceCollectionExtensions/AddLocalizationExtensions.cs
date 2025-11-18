@@ -1,6 +1,4 @@
-﻿using App.Common.Localization;
-using Microsoft.AspNetCore.Localization;
-using Microsoft.Extensions.Localization;
+﻿
 
 namespace App.Api.Extensions.ServiceCollectionExtensions
 {

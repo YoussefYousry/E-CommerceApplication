@@ -15,7 +15,7 @@ namespace App.Infrastructure.Implementation.Repositories.ECommerce
         {
         }
 
-        public async Task<IReadOnlyCollection<Product>> GetByIdsAsync(IEnumerable<Guid> productIds, CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyCollection<Product>> GetByIdsAsync(IEnumerable<int> productIds, CancellationToken cancellationToken = default)
         {
             var ids = productIds.Distinct().ToList();
             return await _context.Products

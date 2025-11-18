@@ -1,7 +1,3 @@
-using App.Application.Dtos.Products;
-using App.Application.Services.ECommerce.Products;
-using App.Common.Response;
-using Microsoft.AspNetCore.Mvc;
 
 namespace App.Dash.Api.Controllers
 {

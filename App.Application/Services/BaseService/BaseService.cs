@@ -56,17 +56,17 @@ namespace App.Application.Services.BaseService
             return await _baseRepository.GetAllAsync(includes, withNoTracking, orderBy, orderByDirection, cancellationToken);
         }
 
-        public T? GetById(Guid id, string[] includes = null)
+        public T? GetById(int id, string[] includes = null)
         {
             return _baseRepository.GetById(id, includes);
         }
 
-        public async Task<T> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+        public async Task<T> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
             return await _baseRepository.GetByIdAsync(id, null, cancellationToken);
         }
 
-        public async Task<T?> GetByIdAsync(Guid id, string[] includes = null, CancellationToken cancellationToken = default)
+        public async Task<T?> GetByIdAsync(int id, string[] includes = null, CancellationToken cancellationToken = default)
         {
             return await _baseRepository.GetByIdAsync(id, includes, cancellationToken);
         }

@@ -6,7 +6,7 @@ namespace App.Domain.Models.ECommerce
 {
     public class Order : BaseEntity
     {
-        public Guid CustomerId { get; set; }
+        public int CustomerId { get; set; }
         public Customer? Customer { get; set; }
 
         public DateTime OrderDate { get; set; }

@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using App.Application.Dtos.Products;
 using App.Common.Response;
+using App.Domain.Models.ECommerce;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Localization;
 
@@ -34,7 +35,7 @@ namespace App.Application.Services.ECommerce.Products
 
         public async Task<ResponseModel> CreateProductAsync(CreateProductRequest request, CancellationToken cancellationToken)
         {
-            var product = new Domain.Models.ECommerce.Product
+            var product = new Product
             {
                 Name = request.Name.Trim(),
                 Description = request.Description.Trim(),
@@ -49,7 +50,7 @@ namespace App.Application.Services.ECommerce.Products
             return _responseModel.Response(StatusCodes.Status201Created, false, _localizer["ProductCreated"], data);
         }
 
-        private static ProductResponse ToResponse(Domain.Models.ECommerce.Product product) => new()
+        private static ProductResponse ToResponse(Product product) => new()
         {
             Id = product.Id,
             Name = product.Name,

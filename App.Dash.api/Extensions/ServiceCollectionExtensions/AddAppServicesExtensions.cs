@@ -1,7 +1,4 @@
-﻿using App.Application.Services.ECommerce.Customers;
-using App.Application.Services.ECommerce.Orders;
-using App.Application.Services.ECommerce.Products;
-using App.Infrastructure.Seeds.Products;
+﻿
 
 namespace App.Api.Extensions.ServiceCollectionExtensions;
 

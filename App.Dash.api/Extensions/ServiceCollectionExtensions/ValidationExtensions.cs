@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using FluentValidation.AspNetCore;
+﻿
 
 namespace App.Api.Extensions.ServiceCollectionExtensions
 {

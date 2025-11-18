@@ -1,7 +1,3 @@
-using App.Application.Dtos.Products;
-using FluentValidation;
-using Microsoft.Extensions.Localization;
-
 namespace App.Dash.Api.Validators
 {
     public class CreateProductRequestValidator : AbstractValidator<CreateProductRequest>
